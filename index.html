@@ -350,22 +350,37 @@ function renderTicker() {
 let marketSocket;
 
 function connectMarket() {
+  const streams = marketCoins
+    .map(c => c.toLowerCase() + "@ticker")
+    .join("/");
+
   marketSocket = new WebSocket(
-    "wss://stream.binance.com:443/stream?streams=" +
-    marketCoins.map(c => c.toLowerCase() + "@ticker").join("/")
+    "wss://stream.binance.com:9443/stream?streams=" + streams
   );
+
+  marketSocket.onopen = () => {
+    console.log("Live crypto prices connected");
+  };
 
   marketSocket.onmessage = event => {
     const message = JSON.parse(event.data);
     const data = message.data;
 
-    marketData[data.s] = data;
-    renderTicker();
+    if (data && data.s && data.c && data.P) {
+      marketData[data.s] = data;
+      renderTicker();
+    }
+  };
+
+  marketSocket.onerror = error => {
+    console.log("Market connection error", error);
   };
 
   marketSocket.onclose = () => {
     setTimeout(connectMarket, 5000);
   };
+};
+  connectMarket();
 
   marketSocket.onerror = () => {
     marketSocket.close();
@@ -376,7 +391,7 @@ connectMarket();
 
 /* PRICE CHART */
 const chartElement = document.getElementById("coinChart");
-
+<script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
 const chart = LightweightCharts.createChart(chartElement, {
   width: chartElement.clientWidth,
   height: 260,
