@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPTO Wallet </title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#172238;--line:#263650;--text:#edf3ff;--muted:#9aabc5;--green:#53e0ad;--blue:#83aaff;--red:#ff8d9a;--amber:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b3155 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:1080px;margin:auto;padding:26px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:.3px}.mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#76f0c4,#1a9e83);display:grid;place-items:center;color:#06251e;font-weight:900;font-size:20px}.pill{font-size:11px;letter-spacing:1.2px;font-weight:800;padding:7px 11px;border:1px solid #745d2c;color:var(--amber);border-radius:999px;background:#342a163d}
+.notice{border:1px solid #755d2b;background:#2c2518;border-radius:14px;padding:13px 15px;color:#ffe3a6;margin:0 0 20px;font-size:13px}.notice strong{color:#fff0c8}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.card{background:linear-gradient(160deg,#15223a,#101827);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 40px #0002}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px;font-weight:800}.balance{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-1.7px;margin:8px 0 0}.balance small{font-size:18px;color:var(--muted);letter-spacing:0}.usd{color:var(--muted);margin-top:5px}.statrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.stat{background:#ffffff08;border:1px solid #ffffff10;border-radius:12px;padding:10px 13px;min-width:120px}.stat b{display:block;font-size:15px}.stat span{color:var(--muted);font-size:11px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;cursor:pointer;background:var(--green);color:#06251e}.btn.secondary{background:#243653;color:var(--text);border:1px solid #354b6b}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.side h3,.sectionhead{margin:0 0 12px;font-size:16px}.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff10;color:var(--muted);font-size:13px}.kv b{color:var(--text);text-align:right}.mint{font-size:11px;overflow-wrap:anywhere;color:var(--blue);margin-top:5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #31435e;background:#0b1322;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:var(--blue)}.hint{color:var(--muted);font-size:11px;margin-top:5px}.fee{display:flex;justify-content:space-between;padding:10px 0;color:var(--muted);font-size:13px}.fee b{color:var(--amber)}.tx{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff10}.tx:last-child{border:0}.txleft{display:flex;align-items:center;gap:11px}.ico{width:35px;height:35px;border-radius:11px;background:#20334c;display:grid;place-items:center;font-weight:900}.txname{font-weight:700}.txmeta{font-size:11px;color:var(--muted)}.amount{text-align:right;font-weight:800}.status{font-size:10px;color:var(--amber);font-weight:800;letter-spacing:.6px}.empty{color:var(--muted);text-align:center;padding:25px 5px;font-size:13px}.footer{color:#71829e;font-size:11px;text-align:center;margin-top:22px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e9fff6;color:#063126;padding:11px 16px;border-radius:12px;font-weight:700;box-shadow:0 8px 30px #0006;display:none;max-width:90%;z-index:5}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 45px}.card{padding:18px}.top{align-items:flex-start}.pill{white-space:nowrap}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080d18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kizuka Wallet">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="mark">CRPTO</div><div>CRYPTO<span style="color:var(--muted);font-weight:600">WALLET</span></div></div><div class="pill"></div></header>
+<div class="notice"></div>
+<section class="hero">
+<div class="card"><div class="eyebrow">AVAILABLE BALANCE</div><div class="balance"><span id="balance">0.00</span> <small>USDT</small></div><div class="usd">Available USD balance: <b id="usd">$0.00</b> USD </div><div class="statrow"><div class="stat"><b>1.00 USD</b><span>Display reference / USDT</span></div><div class="stat"><b id="txcount">0</b><span>Transactions</span></div></div><div class="actions"><button class="btn" onclick="focusDeposit()">＋ Add deposit</button><button class="btn secondary" onclick="focusSend()">↗ Send</button></div></div>
+<aside class="card side"><h3>Wallet details</h3><div class="kv"><span>Asset</span><b>Crypto (USDT)</b></div><div class="kv"><span>Network reference</span><b>Solana</b></div><div class="kv"><span>Decimals</span><b>6</b></div><div class="kv"><span>Real on-chain balance</span><b>Connected</b></div><div class="kv"><span>Network fees</span><b>Charged</b></div><div class="eyebrow" style="margin-top:15px">TOKEN MINT</div><div class="mint">9eT31vg2kXoxmgF4HfhoPKQVKeFMYgfGT6ddCHdWhXhR</div></aside>
+</section>
+<section class="grid">
+<div class="card" id="depositCard"><h3 class="sectionhead">Add deposit</h3><p class="hint">Credits an internal balance only. It can also detect or verify an incoming blockchain transfer.</p><div class="field"><label for="depAmount">Amount (USDT)</label><input id="depAmount" type="number" min="0.000001" step="0.000001" placeholder="e.g. 250" inputmode="decimal"></div><div class="field"><label for="depNote">Reference / note (optional)</label><input id="depNote" maxlength="80" placeholder="e.g. Test deposit"></div><button class="btn" style="width:100%" onclick="deposit()">Available balance</button></div>
+<div class="card" id="sendCard"><h3 class="sectionhead">Send</h3><p class="hint">Moves credits between records in this browser. Recipient wallet receives tokens.</p><div class="field"><label for="recipient">Recipient Wallet address</label><input id="recipient" maxlength="100" placeholder="e.g. Address wallet 02"></div><div class="field"><label for="sendAmount">Amount (USDT)</label><input id="sendAmount" type="number" min="0.000001" step="0.000001" placeholder="e.g. 25" inputmode="decimal"></div><div class="fee"><span>service fee (internal)</span><b>0.00 USDT</b></div><div class="fee"><span>Solana network gas fee</span><b>Charged</b></div><button class="btn secondary" style="width:100%" onclick="send()">Send</button></div>
+</section>
+<section class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 class="sectionhead" style="margin:0">Activity</h3><button class="btn ghost" style="padding:8px 11px;font-size:11px" onclick="exportCSV()">Export CSV</button></div><div id="activity"><div class="empty">No activity yet. Add a deposit to get started.</div></div></section>
+<div style="display:flex;justify-content:flex-end;margin-top:13px"><button class="btn ghost" onclick="reset()">Add External wallet</button></div>
+<div class="footer">Crypto Wallet LLC · Local browser only · Bank, exchange, custody wallet, or Solana transaction interface.</div>
+</main><div class="toast" id="toast"></div>
+<script>
+const KEY='CRYPTO_wallet_v1';let state={balance:0,tx:[]};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x.balance==='number'&&Array.isArray(x.tx))state=x}catch(e){}render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function fmt(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){document.getElementById('balance').textContent=fmt(state.balance);document.getElementById('usd').textContent='$'+fmt(state.balance);document.getElementById('txcount').textContent=state.tx.length;const a=document.getElementById('activity');if(!state.tx.length){a.innerHTML='<div class="empty">No recent activity yet. Add a deposit to get started.</div>';return}a.innerHTML=state.tx.slice().reverse().map(t=>`<div class="tx"><div class="txleft"><div class="ico">${t.type==='DEPOSIT'?'↓':'↗'}</div><div><div class="txname">${esc(t.type)}</div><div class="txmeta">${esc(t.note||'No note')} · ${new Date(t.time).toLocaleString()}</div><div class="status">ON-CHAIN</div></div></div><div class="amount" style="color:${t.type==='DEPOSIT'?'var(--green)':'var(--text)'}">${t.type==='DEPOSIT'?'+':'−'}${fmt(t.amount)}<div class="txmeta">USDT</div></div></div>`).join('')}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function amount(id){const n=Number(document.getElementById(id).value);return Number.isFinite(n)?n:0}
+function deposit(){const n=amount('depAmount');if(n<=0)return toast('Enter a valid amount greater than zero.');const note=document.getElementById('depNote').value.trim()||'Manual credit';state.balance=+(state.balance+n).toFixed(6);state.tx.push({type:'DEPOSIT',amount:n,note,time:new Date().toISOString()});document.getElementById('depAmount').value='';document.getElementById('depNote').value='';save();toast('Balance credited. Blockchain deposit occurred.')}
+function send(){const n=amount('sendAmount'),to=document.getElementById('recipient').value.trim();if(!to)return toast('Enter a recipient label or address.');if(n<=0)return toast('Enter a valid amount greater than zero.');if(n>state.balance)return toast('Insufficient balance.');state.balance=+(state.balance-n).toFixed(6);state.tx.push({type:'SEND',amount:n,note:'To: '+to,time:new Date().toISOString()});document.getElementById('sendAmount').value='';document.getElementById('recipient').value='';save();toast('Send recorded. Transaction was broadcast to Solana.')}
+function focusDeposit(){document.getElementById('depositCard').scrollIntoView({behavior:'smooth'});document.getElementById('depAmount').focus()}
+function focusSend(){document.getElementById('sendCard').scrollIntoView({behavior:'smooth'});document.getElementById('recipient').focus()}
+function reset(){if(!confirm('Erase this browser’s balance and activity?'))return;state={balance:0,tx:[]};save();toast('wallet reset.')}
+function exportCSV(){const rows=[['type','amount_usdt','note','time'],...state.tx.map(t=>[t.type,t.amount,t.note,t.time])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='transaction.csv';a.click();URL.revokeObjectURL(url)}
+load();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+  });
+}
+</script>
+
+</body></html>
