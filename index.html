@@ -52,6 +52,86 @@
 @keyframes ticker-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}/* LIVE CRYPTO MARKET */
+.market-section {
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: #111827;
+  color: white;
+  overflow: hidden;
+}
+
+.market-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ticker-window {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 28s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+}
+
+.coin-quote {
+  min-width: 125px;
+  padding: 10px;
+  margin-right: 10px;
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+.coin-symbol {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.coin-price {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+.coin-change {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.positive { color: #22c55e; }
+.negative { color: #ef4444; }
+
+@keyframes tickerMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.chart-panel {
+  margin-top: 16px;
+  padding: 12px;
+  background: #1f2937;
+  border-radius: 12px;
+}
+
+.chart-panel select {
+  padding: 8px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+#coinChart {
+  width: 100%;
+  height: 260px;
 }</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#080d18">
@@ -66,6 +146,41 @@
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">CRPTO</div><div>CRYPTO<span style="color:var(--muted);font-weight:600">WALLET</span></div></div><div class="pill"></div></header>
 <div class="notice"></div>
+  <!-- LIVE MARKET SECTION -->
+<section class="market-section">
+  <div class="market-title">Live Crypto Market</div>
+
+  <div class="ticker-window">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-group" id="tickerPrimary"></div>
+      <div class="ticker-group" id="tickerClone"></div>
+    </div>
+  </div>
+
+  <div class="chart-panel">
+    <h3>Coin Price Chart</h3>
+
+    <select id="chartCoin">
+      <option value="BTCUSDT">Bitcoin (BTC)</option>
+      <option value="ETHUSDT">Ethereum (ETH)</option>
+      <option value="XRPUSDT">XRP</option>
+      <option value="ADAUSDT">Cardano (ADA)</option>
+      <option value="SOLUSDT">Solana (SOL)</option>
+    </select>
+
+    <select id="chartPeriod">
+      <option value="1h">1H</option>
+      <option value="1d">24H</option>
+      <option value="7d">7D</option>
+      <option value="30d">1M</option>
+      <option value="1y">1Y</option>
+    </select>
+
+    <div id="coinChart"></div>
+  </div>
+
+  <small>Market prices are indicative and do not represent wallet balances.</small>
+</section>
   <section class="market-ticker">
   <div class="market-top">
     <span>LIVE CRYPTO PRICES · USD</span>
@@ -189,6 +304,157 @@ function connectMarketTicker() {
 
 renderMarketTicker();
 connectMarketTicker();
+  <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+
+<script>
+const marketCoins = [
+  "BTCUSDT",
+  "ETHUSDT",
+  "XRPUSDT",
+  "ADAUSDT",
+  "SOLUSDT"
+];
+
+const marketData = {};
+
+function formatPrice(price) {
+  return Number(price).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 6
+  });
+}
+
+function renderTicker() {
+  const html = marketCoins.map(symbol => {
+    const coin = marketData[symbol];
+    if (!coin) return "";
+
+    const change = Number(coin.P);
+    const positive = change >= 0;
+
+    return `
+      <div class="coin-quote">
+        <span class="coin-symbol">${symbol.replace("USDT","")}</span>
+        <span class="coin-price">$${formatPrice(coin.c)}</span>
+        <span class="coin-change ${positive ? "positive" : "negative"}">
+          ${positive ? "+" : ""}${change.toFixed(2)}%
+        </span>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("tickerPrimary").innerHTML = html;
+  document.getElementById("tickerClone").innerHTML = html;
+}
+
+let marketSocket;
+
+function connectMarket() {
+  marketSocket = new WebSocket(
+    "wss://stream.binance.com:443/stream?streams=" +
+    marketCoins.map(c => c.toLowerCase() + "@ticker").join("/")
+  );
+
+  marketSocket.onmessage = event => {
+    const message = JSON.parse(event.data);
+    const data = message.data;
+
+    marketData[data.s] = data;
+    renderTicker();
+  };
+
+  marketSocket.onclose = () => {
+    setTimeout(connectMarket, 5000);
+  };
+
+  marketSocket.onerror = () => {
+    marketSocket.close();
+  };
+}
+
+connectMarket();
+
+/* PRICE CHART */
+const chartElement = document.getElementById("coinChart");
+
+const chart = LightweightCharts.createChart(chartElement, {
+  width: chartElement.clientWidth,
+  height: 260,
+  layout: {
+    background: { color: "#1f2937" },
+    textColor: "#ffffff"
+  },
+  grid: {
+    vertLines: { color: "#374151" },
+    horzLines: { color: "#374151" }
+  },
+  timeScale: {
+    timeVisible: true
+  }
+});
+
+const candleSeries = chart.addSeries(
+  LightweightCharts.CandlestickSeries,
+  {
+    upColor: "#22c55e",
+    downColor: "#ef4444",
+    borderVisible: false,
+    wickUpColor: "#22c55e",
+    wickDownColor: "#ef4444"
+  }
+);
+
+const periods = {
+  "1h": { interval: "1m", limit: 60 },
+  "1d": { interval: "15m", limit: 96 },
+  "7d": { interval: "1h", limit: 168 },
+  "30d": { interval: "4h", limit: 180 },
+  "1y": { interval: "1d", limit: 365 }
+};
+
+async function loadCoinChart() {
+  const symbol = document.getElementById("chartCoin").value;
+  const period = document.getElementById("chartPeriod").value;
+  const settings = periods[period];
+
+  const url =
+    `https://api.binance.com/api/v3/klines?symbol=${symbol}` +
+    `&interval=${settings.interval}&limit=${settings.limit}`;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Market data unavailable");
+
+    const candles = await response.json();
+
+    candleSeries.setData(candles.map(c => ({
+      time: c[0] / 1000,
+      open: Number(c[1]),
+      high: Number(c[2]),
+      low: Number(c[3]),
+      close: Number(c[4])
+    })));
+
+    chart.timeScale().fitContent();
+  } catch (error) {
+    chartElement.innerHTML = "Chart data unavailable. Please try again.";
+  }
+}
+
+document.getElementById("chartCoin")
+  .addEventListener("change", loadCoinChart);
+
+document.getElementById("chartPeriod")
+  .addEventListener("change", loadCoinChart);
+
+loadCoinChart();
+
+window.addEventListener("resize", () => {
+  chart.applyOptions({
+    width: chartElement.clientWidth
+  });
+});
+</script>
   load();
 </script>
 <script>
