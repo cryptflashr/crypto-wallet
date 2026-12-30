@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPTO WALLET</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#172238;--line:#263650;--text:#edf3ff;--muted:#9aabc5;--green:#53e0ad;--blue:#83aaff;--red:#ff8d9a;--amber:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b3155 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:1080px;margin:auto;padding:26px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:.3px}.mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#76f0c4,#1a9e83);display:grid;place-items:center;color:#06251e;font-weight:900;font-size:20px}.pill{font-size:11px;letter-spacing:1.2px;font-weight:800;padding:7px 11px;border:1px solid #745d2c;color:var(--amber);border-radius:999px;background:#342a163d}.pill:empty{display:none}.notice:empty{display:none}.top{padding:10px 14px;border-radius:18px;background:linear-gradient(115deg,#122642,#102c35 55%,#17223a);border:1px solid #2a4562;box-shadow:0 10px 28px #0004}.mark{box-shadow:0 0 22px #53e0ad25}.brand{font-size:clamp(16px,3.5vw,22px)}
+.notice{border:1px solid #755d2b;background:#2c2518;border-radius:14px;padding:13px 15px;color:#ffe3a6;margin:0 0 20px;font-size:13px}.notice strong{color:#fff0c8}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.card{background:linear-gradient(160deg,#15223a,#101827);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 40px #0002}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px;font-weight:800}.balance{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-1.7px;margin:8px 0 0}.balance small{font-size:18px;color:var(--muted);letter-spacing:0}.usd{color:var(--muted);margin-top:5px}.statrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.stat{background:#ffffff08;border:1px solid #ffffff10;border-radius:12px;padding:10px 13px;min-width:120px}.stat b{display:block;font-size:15px}.stat span{color:var(--muted);font-size:11px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;cursor:pointer;background:var(--green);color:#06251e}.btn.secondary{background:#243653;color:var(--text);border:1px solid #354b6b}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.side h3,.sectionhead{margin:0 0 12px;font-size:16px}.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff10;color:var(--muted);font-size:13px}.kv b{color:var(--text);text-align:right}.mint{font-size:11px;overflow-wrap:anywhere;color:var(--blue);margin-top:5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #31435e;background:#0b1322;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:var(--blue)}.hint{color:var(--muted);font-size:11px;margin-top:5px}.fee{display:flex;justify-content:space-between;padding:10px 0;color:var(--muted);font-size:13px}.fee b{color:var(--amber)}.tx{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff10}.tx:last-child{border:0}.txleft{display:flex;align-items:center;gap:11px}.ico{width:35px;height:35px;border-radius:11px;background:#20334c;display:grid;place-items:center;font-weight:900}.txname{font-weight:700}.txmeta{font-size:11px;color:var(--muted)}.amount{text-align:right;font-weight:800}.status{font-size:10px;color:var(--amber);font-weight:800;letter-spacing:.6px}.empty{color:var(--muted);text-align:center;padding:25px 5px;font-size:13px}.footer{color:#71829e;font-size:11px;text-align:center;margin-top:22px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e9fff6;color:#063126;padding:11px 16px;border-radius:12px;font-weight:700;box-shadow:0 8px 30px #0006;display:none;max-width:90%;z-index:5}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 45px}.card{padding:18px}.top{align-items:flex-start}.pill{white-space:nowrap}}
+/* LIVE CRYPTO PRICE TICKER */
+.market-ticker {
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  background: #0d1728;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.market-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 13px 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+.market-live { color: var(--green); }
+.ticker-window {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 12px 0;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+.coin-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  border-right: 1px solid #ffffff16;
+  font-size: 13px;
+}
+.coin-symbol { font-weight: 900; }
+.coin-price { font-weight: 800; }
+.coin-change.up { color: var(--green); }
+.coin-change.down { color: var(--red); }
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}/* LIVE CRYPTO MARKET */
+.market-section {
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: #111827;
+  color: white;
+  overflow: hidden;
+}
+
+.market-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ticker-window {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 28s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+}
+
+.coin-quote {
+  min-width: 125px;
+  padding: 10px;
+  margin-right: 10px;
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+.coin-symbol {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.coin-price {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+.coin-change {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.positive { color: #22c55e; }
+.negative { color: #ef4444; }
+
+@keyframes tickerMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.chart-panel {
+  margin-top: 16px;
+  padding: 12px;
+  background: #1f2937;
+  border-radius: 12px;
+}
+
+.chart-panel select {
+  padding: 8px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+#coinChart {
+  width: 100%;
+  height: 260px;
+}
+/* Polished live market module */
+.market-section{margin:18px 0 20px;padding:18px;border:1px solid #263b57;border-radius:22px;background:linear-gradient(155deg,#121e31,#0d1626);box-shadow:0 14px 36px #0003;color:var(--text);overflow:hidden}
+.market-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.market-title{font-size:clamp(18px,4vw,22px);font-weight:850;letter-spacing:-.3px}
+.market-subtitle,.chart-caption{font-size:11px;color:var(--muted);margin-top:3px}
+.market-status{font-size:10px;font-weight:900;color:var(--green);padding:6px 9px;border-radius:99px;background:#53e0ad12;border:1px solid #53e0ad30;white-space:nowrap}
+.ticker-window{overflow:hidden;white-space:nowrap;border-radius:13px}
+.ticker-track{display:flex;width:max-content;animation:ticker-scroll 38s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-group{display:flex;gap:10px;padding-right:10px}
+.coin-quote{display:flex;align-items:center;gap:9px;min-width:175px;padding:12px 14px;border:1px solid #2a3b55;border-radius:13px;background:linear-gradient(145deg,#1b2a41,#172235);font-size:13px}
+.coin-symbol{font-weight:900;color:#c9d8ef}.coin-price{font-weight:850;color:#f5f8ff}.coin-change{font-size:11px;font-weight:800}.coin-change.up{color:#53e0ad}.coin-change.down{color:#ff8d9a}
+.market-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.market-metric{background:#ffffff05;border:1px solid #ffffff10;border-radius:12px;padding:10px 12px}
+.market-metric span{display:block;color:var(--muted);font-size:10px}.market-metric b{display:block;font-size:13px;margin-top:3px}
+.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.rank-card{padding:13px;border:1px solid #293a54;border-radius:14px;background:#111c2d}
+.rank-card h4{margin:0 0 9px;font-size:13px}
+.rank-list{display:grid;gap:7px;font-size:12px}
+.rank-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff0b}
+.rank-row:last-child{border:0}.rank-name{color:#cbd8ea;font-weight:700}.rank-positive{color:var(--green);font-weight:800}.rank-negative{color:var(--red);font-weight:800}
+.chart-panel{margin-top:14px;padding:15px;border:1px solid #2a3c56;border-radius:16px;background:linear-gradient(145deg,#17243a,#111b2c)}
+.chart-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.chart-heading h3{margin:0;font-size:17px}.chart-live{color:var(--green);font-size:10px;font-weight:900}
+.chart-controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.chart-controls select{min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #3a4e6b;background:#0c1627;color:#edf3ff;font:inherit}
+#coinChart{width:100%;height:300px;min-height:300px;position:relative;overflow:hidden;border-radius:10px;background:#111b2c}
+.chart-loading{height:300px;display:grid;place-items:center;color:var(--muted);font-size:12px}
+.chart-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:9px}
+.market-section small{display:block;color:var(--muted);font-size:11px;margin-top:12px}
+@media(max-width:520px){.market-section{padding:14px}.rank-grid{grid-template-columns:1fr}.coin-quote{min-width:160px}.chart-controls select:first-child{flex:1}.chart-controls select:last-child{width:78px}.market-heading{align-items:flex-start}}
+
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080d18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CRYPTO WALLET">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="mark">CRPTO</div><div>CRYPTO<span style="color:var(--muted);font-weight:600">WALLET</span></div></div><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end"><span class="pill" id="walletStatus">NOT CONNECTED</span><button class="btn" id="connectWalletBtn" type="button">Connect Phantom</button></div></header>
+<div class="notice"></div>
+  <!-- LIVE MARKET SECTION -->
+<section class="market-section">
+  <div class="market-heading">
+    <div>
+      <div class="market-title">Live Crypto Market</div>
+      <div class="market-subtitle">Live prices · 24-hour performance · market volume</div>
+    </div>
+    <span class="market-status" id="marketStatus">CONNECTING...</span>
+  </div>
+
+  <div class="ticker-window">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-group" id="tickerPrimary"></div>
+      <div class="ticker-group" id="tickerClone"></div>
+    </div>
+  </div>
+
+  <div class="market-metrics">
+    <div class="market-metric"><span>Market Overview</span><b id="marketUpdated">Waiting for market data…</b></div>
+    <div class="market-metric"><span>24H Volume</span><b id="marketTotalVolume">—</b></div>
+  </div>
+
+  <div class="rank-grid">
+    <div class="rank-card">
+      <h4>Top Gainers · 24H</h4>
+      <div id="gainersList" class="rank-list">Loading market movers…</div>
+    </div>
+    <div class="rank-card">
+      <h4>Top Losers · 24H</h4>
+      <div id="losersList" class="rank-list">Loading market movers…</div>
+    </div>
+  </div>
+
+  <div class="chart-panel">
+    <div class="chart-heading">
+      <div>
+        <h3>Coin Price Chart</h3>
+        <div class="chart-caption" id="chartCaption">Live market candles · Binance data</div>
+      </div>
+      <span class="chart-live">● LIVE</span>
+    </div>
+    <div class="chart-controls">
+      <select id="chartCoin" aria-label="Choose coin">
+        <option value="BTCUSDT">Bitcoin (BTC)</option>
+        <option value="ETHUSDT">Ethereum (ETH)</option>
+        <option value="BNBUSDT">BNB (BNB)</option>
+        <option value="XRPUSDT">XRP</option>
+        <option value="ADAUSDT">Cardano (ADA)</option>
+        <option value="SOLUSDT">Solana (SOL)</option>
+        <option value="DOGEUSDT">Dogecoin (DOGE)</option>
+      </select>
+      <select id="chartPeriod" aria-label="Chart period">
+        <option value="1h">1H</option>
+        <option value="1d">24H</option>
+        <option value="7d">7D</option>
+        <option value="30d">1M</option>
+        <option value="1y">1Y</option>
+      </select>
+    </div>
+    <div id="coinChart"><div class="chart-loading">Loading chart data…</div></div>
+    <div class="chart-foot"><span id="chartLastPrice">Last price: —</span><span id="chartVolume">24H volume: —</span></div>
+  </div>
+
+  <small>Market prices are indicative and do not represent wallet balances.</small>
+</section>
+<section class="hero">
+<div class="card"><div class="eyebrow">AVAILABLE ON-CHAIN BALANCE</div><div class="balance"><span id="balance">—</span> <small>USDT</small></div><div class="usd">Indicative USD display: <b id="usd">—</b> USD · 1 USDT = $1.00 reference only</div><div class="statrow"><div class="stat"><b>1.00 USD</b><span>Indicative reference / USDT</span></div><div class="stat"><b id="txcount">0</b><span>Transactions</span></div></div><div class="actions"><button class="btn" onclick="focusDeposit()">＋ Add deposit</button><button class="btn secondary" onclick="focusSend()">↗ Send</button></div></div>
+<aside class="card side"><h3>Wallet details</h3><div class="kv"><span>Asset</span><b>USDT (USDT)</b></div><div class="kv"><span>Network</span><b>Solana Mainnet</b></div><div class="kv"><span>Decimals</span><b>6</b></div><div class="kv"><span>Wallet status</span><b id="walletDetailStatus">Not connected</b></div><div class="kv"><span>Network fees</span><b>Paid in SOL</b></div><div class="eyebrow" style="margin-top:15px">TOKEN MINT</div><div class="mint">9eT31vg2kXoxmgF4HfhoPKQVKeFMYgfGT6ddCHdWhXhR</div></aside>
+</section>
+<section class="grid">
+<div class="card" id="depositCard"><h3 class="sectionhead">Receive USDT</h3><p class="hint">Connect Phantom to show your Solana wallet address. Send only USDT on Solana to this address. Incoming balance is read directly from Solana Mainnet.</p><div class="field"><label>Your Solana wallet address</label><input id="receiveAddress" readonly placeholder="Connect Phantom to display your address"></div><button class="btn" id="copyAddressBtn" type="button" style="width:100%">Copy receive address</button><button class="btn secondary" id="refreshBalanceBtn" type="button" style="width:100%;margin-top:9px">Refresh on-chain balance</button></div>
+<div class="card" id="sendCard"><h3 class="sectionhead">Send</h3><p class="hint">Sends real USDT on Solana Mainnet. Phantom will ask you to review and approve the transaction before it is broadcast.</p><div class="field"><label for="recipient">Recipient Wallet address</label><input id="recipient" maxlength="100" placeholder="e.g. Address wallet 02"></div><div class="field"><label for="sendAmount">Amount (USDT)</label><input id="sendAmount" type="number" min="0.000001" step="0.000001" placeholder="e.g. 25" inputmode="decimal"></div><div class="fee"><span>Service fee</span><b>0 USDT</b></div><div class="fee"><span>Solana network fee</span><b>Paid in SOL · shown by Phantom</b></div><button class="btn secondary" style="width:100%" >Send</button></div>
+</section>
+<section class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 class="sectionhead" style="margin:0">Activity</h3><button class="btn ghost" style="padding:8px 11px;font-size:11px" id="exportCsvBtn" type="button">Export CSV</button></div><div id="activity"><div class="empty">No activity yet. Add a deposit to get started.</div></div></section>
+
+<div class="footer">CRYPTO WALLET · Solana Mainnet · Non-custodial wallet interface. Your private keys remain in Phantom and are never stored by this page.</div>
+</main><div class="toast" id="toast"></div>
+<script>
+const marketPairs = ["BTCUSDT","ETHUSDT","BNBUSDT","XRPUSDT","ADAUSDT","SOLUSDT","DOGEUSDT"];
+const marketNames = {BTCUSDT:"BTC",ETHUSDT:"ETH",BNBUSDT:"BNB",XRPUSDT:"XRP",ADAUSDT:"ADA",SOLUSDT:"SOL",DOGEUSDT:"DOGE"};
+const marketData = {};
+let marketSocket = null;
+let marketRetry = 0;
+let chart = null, candleSeries = null, chartSocket = null;
+let chartLoading = false;
+
+function moneyPrice(v) {
+  const n = Number(v);
+  return "$" + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:n < 1 ? 6 : 2});
+}
+function moneyVolume(v) {
+  const n = Number(v || 0);
+  if(n >= 1e9) return "$" + (n/1e9).toFixed(2) + "B";
+  if(n >= 1e6) return "$" + (n/1e6).toFixed(2) + "M";
+  if(n >= 1e3) return "$" + (n/1e3).toFixed(2) + "K";
+  return "$" + n.toFixed(0);
+}
+function renderTicker() {
+  const primary=document.getElementById("tickerPrimary"), clone=document.getElementById("tickerClone");
+  if(!primary || !clone) return;
+  const markup=marketPairs.map(pair=>{
+    const d=marketData[pair];
+    if(!d) return `<div class="coin-quote"><b class="coin-symbol">${marketNames[pair]}</b><span class="coin-price">Connecting…</span></div>`;
+    const pct=Number(d.P), cls=pct>=0?"up":"down", arrow=pct>=0?"▲":"▼";
+    return `<div class="coin-quote"><b class="coin-symbol">${marketNames[pair]}</b><b class="coin-price">${moneyPrice(d.c)}</b><span class="coin-change ${cls}">${arrow} ${pct>=0?"+":""}${pct.toFixed(2)}%</span></div>`;
+  }).join("");
+  primary.innerHTML=markup; clone.innerHTML=markup;
+}
+function renderMovers() {
+  const loaded=marketPairs.map(p=>marketData[p]).filter(Boolean);
+  const sorted=loaded.slice().sort((a,b)=>Number(b.P)-Number(a.P));
+  const row=d=>`<div class="rank-row"><span class="rank-name">${marketNames[d.s]}</span><span class="${Number(d.P)>=0?"rank-positive":"rank-negative"}">${Number(d.P)>=0?"+":""}${Number(d.P).toFixed(2)}%</span></div>`;
+  document.getElementById("gainersList").innerHTML=sorted.slice(0,3).map(row).join("")||"Waiting for data…";
+  document.getElementById("losersList").innerHTML=sorted.slice(-3).reverse().map(row).join("")||"Waiting for data…";
+  document.getElementById("marketTotalVolume").textContent=moneyVolume(loaded.reduce((sum,d)=>sum+Number(d.q||0),0));
+  document.getElementById("marketUpdated").textContent=loaded.length===marketPairs.length?"Updated live · 7 assets":"Receiving quotes…";
+}
+function connectMarketTicker() {
+  const status=document.getElementById("marketStatus");
+  const streams=marketPairs.map(p=>p.toLowerCase()+"@ticker").join("/");
+  try {
+    marketSocket=new WebSocket("wss://stream.binance.com:443/stream?streams="+streams);
+    marketSocket.onopen=()=>{marketRetry=0;status.textContent="● LIVE";};
+    marketSocket.onmessage=e=>{
+      const d=JSON.parse(e.data).data;
+      if(d && d.s && marketNames[d.s]){marketData[d.s]=d;renderTicker();renderMovers();updateChartQuote(d);}
+    };
+    marketSocket.onerror=()=>{status.textContent="RECONNECTING…";};
+    marketSocket.onclose=()=>{status.textContent="RECONNECTING…";setTimeout(connectMarketTicker,Math.min(30000,2000*Math.pow(2,marketRetry++)));};
+  } catch(e){status.textContent="MARKET FEED UNAVAILABLE";}
+}
+function updateChartQuote(d) {
+  const selected=document.getElementById("chartCoin");
+  if(selected && selected.value===d.s){
+    document.getElementById("chartLastPrice").textContent="Last price: "+moneyPrice(d.c);
+    document.getElementById("chartVolume").textContent="24H volume: "+moneyVolume(d.q);
+  }
+}
+const chartPeriods={
+ "1h":{interval:"1m",limit:60},
+ "1d":{interval:"15m",limit:96},
+ "7d":{interval:"1h",limit:168},
+ "30d":{interval:"4h",limit:180},
+ "1y":{interval:"1d",limit:365}
+};
+function initChart() {
+  const el=document.getElementById("coinChart");
+  if(!el || !window.LightweightCharts){el.innerHTML='<div class="chart-loading">Chart library did not load. Check connection and reload.</div>';return false;}
+  el.innerHTML="";
+  chart=LightweightCharts.createChart(el,{
+    width:el.clientWidth||320,height:300,
+    layout:{background:{type:"solid",color:"#111b2c"},textColor:"#d7e3f5"},
+    grid:{vertLines:{color:"#233149"},horzLines:{color:"#233149"}},
+    rightPriceScale:{borderColor:"#34445d"},
+    timeScale:{timeVisible:true,secondsVisible:false,borderColor:"#34445d"},
+    crosshair:{mode:1}
+  });
+  candleSeries=chart.addSeries(LightweightCharts.CandlestickSeries,{
+    upColor:"#53e0ad",downColor:"#ff7188",borderUpColor:"#53e0ad",borderDownColor:"#ff7188",
+    wickUpColor:"#53e0ad",wickDownColor:"#ff7188"
+  });
+  return true;
+}
+async function loadCoinChart() {
+  const symbol=document.getElementById("chartCoin").value;
+  const period=document.getElementById("chartPeriod").value;
+  const settings=chartPeriods[period];
+  document.getElementById("chartCaption").textContent=marketNames[symbol]+" · "+document.getElementById("chartPeriod").selectedOptions[0].text+" · Binance market feed";
+  if(chartSocket){try{chartSocket.close();}catch(e){} chartSocket=null;}
+  if(!chart && !initChart()) return;
+  document.getElementById("chartLastPrice").textContent="Loading price…";
+  document.getElementById("chartVolume").textContent="Loading 24H volume…";
+  try {
+    const url="https://api.binance.com/api/v3/klines?symbol="+symbol+"&interval="+settings.interval+"&limit="+settings.limit;
+    const response=await fetch(url);
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const candles=await response.json();
+    if(!Array.isArray(candles)||!candles.length)throw new Error("No candle data");
+    candleSeries.setData(candles.map(c=>({time:Math.floor(c[0]/1000),open:+c[1],high:+c[2],low:+c[3],close:+c[4]})));
+    chart.timeScale().fitContent();
+    chart.applyOptions({width:document.getElementById("coinChart").clientWidth||320});
+    const latest=marketData[symbol];
+    if(latest)updateChartQuote(latest);
+    const interval=settings.interval;
+    const stream=symbol.toLowerCase()+"@kline_"+interval;
+    chartSocket=new WebSocket("wss://stream.binance.com:443/ws/"+stream);
+    chartSocket.onmessage=e=>{
+      const k=JSON.parse(e.data).k;
+      if(k)candleSeries.update({time:Math.floor(k.t/1000),open:+k.o,high:+k.h,low:+k.l,close:+k.c});
+    };
+  } catch(e) {
+    console.error("Chart load failed",e);
+    document.getElementById("coinChart").innerHTML='<div class="chart-loading">Chart data unavailable right now. Please reload or try another coin/period.</div>';
+  }
+}
+document.getElementById("chartCoin").addEventListener("change",loadCoinChart);
+document.getElementById("chartPeriod").addEventListener("change",loadCoinChart);
+window.addEventListener("resize",()=>{if(chart)chart.applyOptions({width:document.getElementById("coinChart").clientWidth||320});});
+renderTicker();renderMovers();connectMarketTicker();loadCoinChart();
+
+load();
+
+</script>
+
+<script type="module">
+import { Connection, PublicKey, Transaction } from 'https://esm.sh/@solana/web3.js@1.98.0';
+import { getAssociatedTokenAddress, createAssociatedTokenAccountIdempotentInstruction, createTransferCheckedInstruction, getAccount } from 'https://esm.sh/@solana/spl-token@0.4.13?bundle';
+
+const RPC_ENDPOINT = 'https://api.mainnet-beta.solana.com';
+const MINT = new PublicKey('9eT31vg2kXoxmgF4HfhoPKQVKeFMYgfGT6ddCHdWhXhR');
+const DECIMALS = 6;
+const connection = new Connection(RPC_ENDPOINT, { commitment: 'confirmed' });
+let provider = null;
+let owner = null;
+let tokenAccount = null;
+let currentBalance = 0;
+let busy = false;
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6});
+function toast(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(window.__walletToastTimer);window.__walletToastTimer=setTimeout(()=>el.style.display='none',4000);}
+function solscanAddress(address){return 'https://solscan.io/account/'+address;}
+function setConnectedUI(){
+  $('walletStatus').textContent=owner ? 'PHANTOM CONNECTED' : 'NOT CONNECTED';
+  $('walletDetailStatus').textContent=owner ? 'Connected · Solana Mainnet' : 'Not connected';
+  $('connectWalletBtn').textContent=owner ? 'Disconnect' : 'Connect Phantom';
+  $('receiveAddress').value=owner ? owner.toBase58() : '';
+  $('receiveAddress').placeholder=owner ? '' : 'Connect Phantom to display your address';
+}
+function renderBalance(value){currentBalance=value;$('balance').textContent=fmt(value);$('usd').textContent='$'+fmt(value);}
+async function getProvider(){
+  const p=window.phantom?.solana || window.solana;
+  if(!p || !p.isPhantom) throw new Error('Phantom was not detected. Open this website in the Phantom app browser, or install Phantom and try again.');
+  return p;
+}
+async function refreshBalance(){
+  if(!owner){toast('Connect Phantom first.');return;}
+  $('refreshBalanceBtn').disabled=true;$('refreshBalanceBtn').textContent='Refreshing…';
+  try{
+    tokenAccount=await getAssociatedTokenAddress(MINT,owner);
+    try{
+      const account=await getAccount(connection,tokenAccount,'confirmed');
+      renderBalance(Number(account.amount)/10**DECIMALS);
+    }catch(e){
+      if(e.name==='TokenAccountNotFoundError' || String(e).includes('TokenAccountNotFound')) renderBalance(0);
+      else throw e;
+    }
+    $('txcount').textContent=String(JSON.parse(localStorage.getItem('crypto_wallet_chain_activity')||'[]').length);
+    toast('USDT balance refreshed from Solana Mainnet.');
+  }catch(e){console.error(e);toast('Balance refresh failed: '+(e.message||e));}
+  finally{$('refreshBalanceBtn').disabled=false;$('refreshBalanceBtn').textContent='Refresh on-chain balance';}
+}
+async function connect(){
+  try{
+    provider=await getProvider();
+    const response=await provider.connect();
+    owner=new PublicKey(response.publicKey.toString());
+    setConnectedUI();
+    await refreshBalance();
+    toast('Phantom wallet connected.');
+  }catch(e){console.error(e);toast(e.message||'Could not connect Phantom.');}
+}
+async function disconnect(){
+  try{if(provider?.disconnect) await provider.disconnect();}catch(e){console.warn(e);}
+  provider=null;owner=null;tokenAccount=null;renderBalance(0);$('balance').textContent='—';$('usd').textContent='—';setConnectedUI();toast('Wallet disconnected.');
+}
+function activityItem(item){
+  const host=$('activity');
+  const row=document.createElement('div');row.className='tx';
+  const left=document.createElement('div');left.className='txleft';
+  const ico=document.createElement('div');ico.className='ico';ico.textContent='↗';
+  const details=document.createElement('div');
+  const name=document.createElement('div');name.className='txname';name.textContent='USDT SENT';
+  const meta=document.createElement('div');meta.className='txmeta';meta.textContent='To: '+item.to.slice(0,6)+'…'+item.to.slice(-6)+' · '+new Date(item.time).toLocaleString();
+  const status=document.createElement('div');status.className='status';status.textContent='CONFIRMED';
+  const link=document.createElement('a');link.href='https://solscan.io/tx/'+item.signature;link.target='_blank';link.rel='noopener';link.textContent='View on Solscan';link.style.cssText='font-size:11px;color:#83aaff';
+  details.append(name,meta,status,link);left.append(ico,details);
+  const amount=document.createElement('div');amount.className='amount';amount.textContent='−'+fmt(item.amount);
+  const unit=document.createElement('div');unit.className='txmeta';unit.textContent='USDT';amount.append(unit);
+  row.append(left,amount);host.prepend(row);
+}
+function loadActivity(){
+  const entries=JSON.parse(localStorage.getItem('crypto_wallet_chain_activity')||'[]');
+  $('activity').innerHTML='';
+  if(!entries.length){$('activity').innerHTML='<div class="empty">No confirmed transfers yet. Your on-chain balance is read directly from Solana.</div>';}
+  entries.slice().reverse().forEach(activityItem);
+  $('txcount').textContent=String(entries.length);
+}
+async function sendUSDT(){
+  if(busy)return;
+  if(!owner || !provider){toast('Connect Phantom first.');return;}
+  const toText=$('recipient').value.trim();
+  const amount=Number($('sendAmount').value);
+  if(!toText){toast('Enter the recipient Solana wallet address.');return;}
+  if(!Number.isFinite(amount)||amount<=0){toast('Enter a valid USDT amount greater than zero.');return;}
+  if(!Number.isSafeInteger(Math.round(amount*10**DECIMALS))){toast('Amount is too precise. Maximum 6 decimal places.');return;}
+  let recipient;
+  try{recipient=new PublicKey(toText);}catch(e){toast('That is not a valid Solana address.');return;}
+  const rawAmount=BigInt(Math.round(amount*10**DECIMALS));
+  if(amount>currentBalance){toast('Insufficient USDT balance. Refresh your balance and try again.');return;}
+  busy=true;$('sendCard').querySelector('button').disabled=true;$('sendCard').querySelector('button').textContent='Preparing transaction…';
+  try{
+    const source=await getAssociatedTokenAddress(MINT,owner);
+    const destination=await getAssociatedTokenAddress(MINT,recipient);
+    const tx=new Transaction();
+    const destInfo=await connection.getAccountInfo(destination,'confirmed');
+    if(!destInfo)tx.add(createAssociatedTokenAccountIdempotentInstruction(owner,destination,recipient,MINT));
+    tx.add(createTransferCheckedInstruction(source,MINT,destination,owner,rawAmount,DECIMALS));
+    const latest=await connection.getLatestBlockhash('confirmed');
+    tx.feePayer=owner;tx.recentBlockhash=latest.blockhash;
+    $('sendCard').querySelector('button').textContent='Waiting for Phantom approval…';
+    const result=await provider.signAndSendTransaction(tx);
+    const signature=typeof result==='string'?result:result.signature;
+    if(!signature)throw new Error('Phantom did not return a transaction signature.');
+    $('sendCard').querySelector('button').textContent='Confirming on Solana…';
+    const confirmation=await connection.confirmTransaction({signature,blockhash:latest.blockhash,lastValidBlockHeight:latest.lastValidBlockHeight},'confirmed');
+    if(confirmation.value.err)throw new Error('The network reported a failed transaction: '+JSON.stringify(confirmation.value.err));
+    const entries=JSON.parse(localStorage.getItem('crypto_wallet_chain_activity')||'[]');
+    entries.push({type:'SEND',amount,to:recipient.toBase58(),signature,time:new Date().toISOString()});
+    localStorage.setItem('crypto_wallet_chain_activity',JSON.stringify(entries));
+    $('recipient').value='';$('sendAmount').value='';
+    loadActivity();await refreshBalance();
+    toast('USDT transfer confirmed. View it on Solscan in Activity.');
+  }catch(e){console.error(e);toast('Transfer not completed: '+(e.message||e));}
+  finally{busy=false;$('sendCard').querySelector('button').disabled=false;$('sendCard').querySelector('button').textContent='Send';}
+}
+window.focusDeposit=()=>{$('depositCard').scrollIntoView({behavior:'smooth'});};
+window.focusSend=()=>{$('sendCard').scrollIntoView({behavior:'smooth'});$('recipient').focus();};
+$('exportCsvBtn').addEventListener('click',()=>{const rows=[['type','amount_USDT','recipient','signature','time'],...JSON.parse(localStorage.getItem('crypto_wallet_chain_activity')||'[]').map(x=>[x.type,x.amount,x.to,x.signature,x.time])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='crypto-wallet-activity.csv';a.click();URL.revokeObjectURL(url);});
+$('connectWalletBtn').addEventListener('click',()=>owner?disconnect():connect());
+$('refreshBalanceBtn').addEventListener('click',refreshBalance);
+$('copyAddressBtn').addEventListener('click',async()=>{if(!owner)return toast('Connect Phantom first.');try{await navigator.clipboard.writeText(owner.toBase58());toast('Receive address copied.');}catch(e){$('receiveAddress').select();toast('Select and copy your wallet address.');}});
+$('sendCard').querySelector('button').addEventListener('click',sendUSDT);
+window.addEventListener('load',async()=>{
+  loadActivity();setConnectedUI();
+  try{provider=await getProvider();if(provider.isConnected&&provider.publicKey){owner=new PublicKey(provider.publicKey.toString());setConnectedUI();await refreshBalance();}}catch(e){/* Phantom may not be installed until the user opens the app browser. */}
+});
+if(window.phantom?.solana?.on){window.phantom.solana.on('accountChanged',async key=>{if(!key){owner=null;renderBalance(0);$('balance').textContent='—';$('usd').textContent='—';setConnectedUI();return;}owner=new PublicKey(key.toString());setConnectedUI();await refreshBalance();});}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+  });
+}
+</script>
+
+</body></html>
